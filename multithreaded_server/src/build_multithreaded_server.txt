@@ -1,0 +1,47 @@
+HOW TO BUILD MULTITHREADED SERVER
+---------------------------------
+Step 1)
+--------
+1) create TcP connection bind it to IP address and a port
+
+Step 2)
+--------
+1) Recieve incoming requests to the IP adress created via stream
+2) Ouput the stream requests --> Play around with it
+
+Step 3)
+--------
+1) Extract the request types i.e GET etc
+2) Create html pages that you have ready to responsd with based on the request
+
+Step 4)
+-------
+1) Based on request deliver the html pages -> For example if endpoint exists serve the page and if not the 404.html page
+
+
+step 5)
+--------
+1) Create a threadPool structure -> i.e when a tcp binding is created i create 
+lets say 4 thread right...and those threads will have a reciever that is 
+listneing -> the point is here to create 4 threads for example right
+and the sender will send to the one of those threads
+
+2)Lets say the threadPool consists of Vector of Workers -> Basically threads
+  Sender -> which is the sender mpsc that will always be 
+  executed for each request
+
+3)One of the major confusing thing is to alwasy understand how the closures
+  are passed and the Box<dyn ----> 
+
+4)After the threads created right the loop in the main tcp stream starts
+
+5)I must have pool execute..when doin pool execute ..i am passing as a closure
+
+
+6)The execute must be set up in a way it accepts the the closure...the reason 
+  closure is accepted is because we can pass any type of data into it and also we can pass them as values
+
+
+
+
+
